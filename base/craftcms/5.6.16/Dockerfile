@@ -21,6 +21,7 @@ RUN set -ex \
     && mv composer.json.default composer.json \
     && composer dump-autoload -o \
     && CRAFT_ALLOW_SUPERUSER=1 php craft setup --interactive 0 \
+    && sed -i -E '/^CRAFT_DB_(SERVER|DATABASE|USER|PASSWORD)=/d' .env \
     && chown -R www-data:www-data /var/www/html \
     && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/web|g' /etc/apache2/sites-enabled/000-default.conf \
     && a2enmod rewrite
