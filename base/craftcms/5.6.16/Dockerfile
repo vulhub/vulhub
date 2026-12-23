@@ -21,12 +21,6 @@ RUN set -ex \
     && mv composer.json.default composer.json \
     && composer dump-autoload -o \
     && CRAFT_ALLOW_SUPERUSER=1 php craft setup --interactive 0 \
-    && sed -i \
-        -e 's|^CRAFT_DB_SERVER=.*|CRAFT_DB_SERVER=db|' \
-        -e 's|^CRAFT_DB_DATABASE=.*|CRAFT_DB_DATABASE=craftcms|' \
-        -e 's|^CRAFT_DB_USER=.*|CRAFT_DB_USER=root|' \
-        -e 's|^CRAFT_DB_PASSWORD=.*|CRAFT_DB_PASSWORD=root|' \
-        .env \
     && chown -R www-data:www-data /var/www/html \
     && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/web|g' /etc/apache2/sites-enabled/000-default.conf \
     && a2enmod rewrite
@@ -36,3 +30,9 @@ RUN set -ex \
         echo "max_execution_time = 300"; \
         echo "ignore_user_abort = On"; \
     } > /usr/local/etc/php/conf.d/overrides.ini
+
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["apache2-foreground"]
