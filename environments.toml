@@ -1392,6 +1392,14 @@ dockerfile = {"vulhub/minio:2023-02-27T18-10-45Z" = "base/minio/2023-02-27T18-10
 tags = ["Info Disclosure"]
 
 [[environment]]
+name = "Perl Module::Load Remote Loader Eval Injection"
+cve = ["CVE-2026-151128"]
+app = "Module::Load"
+path = "module-load/CVE-2026-151128"
+dockerfile = {"vulhub/module-load:0.36" = "base/module-load/0.36"}
+tags = ["RCE", "Expression Injection"]
+
+[[environment]]
 name = "Mojarra JSF ViewState Deserialization"
 cve = []
 app = "Mojarra JSF"
