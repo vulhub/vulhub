@@ -56,6 +56,14 @@ dockerfile = {"vulhub/activemq:6.1.1" = "base/activemq/6.1.1"}
 tags = ["Info Disclosure", "Message Queue"]
 
 [[environment]]
+name = "Apache ActiveMQ WebSocket Subprotocol Remote Code Execution"
+cve = ["CVE-2026-149118"]
+app = "Apache ActiveMQ"
+path = "activemq/CVE-2026-149118"
+dockerfile = {"vulhub/activemq:6.2.4" = "base/activemq/6.2.4"}
+tags = ["RCE", "Message Queue"]
+
+[[environment]]
 name = "Apache ActiveMQ Jolokia Remote Code Execution"
 cve = ["CVE-2026-34197"]
 app = "Apache ActiveMQ"
